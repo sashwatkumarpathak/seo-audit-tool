@@ -163,7 +163,7 @@ def build_audit_report(
         "success": True,
         "data": {
             "url": url,
-            "status": response.status_code,
+            "status_code": response.status_code,
             "response_time_ms": response_time_ms,
             "title": title,
             "meta_description": meta_description,
@@ -262,7 +262,7 @@ def audit_webpage(url: str) -> dict:
     except requests.exceptions.RequestException as e:
         return build_error_response(
             "RequestException",
-            f"Request faile: {e}",
+            f"Request failed: {e}",
         )
 
     except Exception:

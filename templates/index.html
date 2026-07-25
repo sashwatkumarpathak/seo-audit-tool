@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SEO Audit Tool | Professional Website Analyzer</title>
+
+    <meta name="description"
+        content="Analyze website SEO performance including titles, meta descriptions, headings, images, response time and content statistics.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- Decorative Background -->
+    <!-- ============================= -->
+
+    <div class="gradient gradient-1"></div>
+    <div class="gradient gradient-2"></div>
+    <div class="gradient gradient-3"></div>
+
+    <!-- ============================= -->
+    <!-- Main Container -->
+    <!-- ============================= -->
+
+    <main class="container">
+
+        <!-- ========================= -->
+        <!-- Hero -->
+        <!-- ========================= -->
+
+        <section class="hero">
+
+            <div class="hero-badge">
+
+                🚀 Professional SEO Audit Tool
+
+            </div>
+
+            <h1>
+
+                Audit any website in
+                <span>seconds</span>
+
+            </h1>
+
+            <p class="hero-description">
+
+                Analyze webpage metadata, response time,
+                content structure and technical SEO signals
+                through a clean, modern dashboard.
+
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">
+
+                    ⚡ Fast Analysis
+
+                </div>
+
+                <div class="feature">
+
+                    📊 SEO Metrics
+
+                </div>
+
+                <div class="feature">
+
+                    🌐 HTTP Status
+
+                </div>
+
+                <div class="feature">
+
+                    📄 Content Insights
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- Search Card -->
+        <!-- ========================= -->
+
+        <section class="search-card">
+
+            <h2>
+
+                Website Audit
+
+            </h2>
+
+            <p>
+
+                Enter any publicly accessible webpage URL.
+
+            </p>
+
+            <div class="search-container">
+
+                <input id="url-input" type="url" placeholder="https://example.com" autocomplete="off">
+
+                <button id="audit-btn">
+
+                    Audit Website
+
+                </button>
+
+            </div>
+
+            <!-- Loading -->
+
+            <div id="loading" class="loading hidden">
+
+                <div class="spinner"></div>
+
+                <div>
+
+                    <h4>
+
+                        Running audit...
+
+                    </h4>
+
+                    <span>
+
+                        Collecting SEO metrics
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Error -->
+
+            <div id="error-banner" class="error-banner hidden">
+
+                <div class="error-icon">
+
+                    ⚠️
+
+                </div>
+
+                <div>
+
+                    <h4>
+
+                        Audit Failed
+
+                    </h4>
+
+                    <p id="error-message">
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- Results -->
+        <!-- ========================= -->
+
+        <section id="results" class="results hidden">
+
+            <div class="results-header">
+
+                <div>
+
+                    <h2>
+
+                        Audit Report
+
+                    </h2>
+
+                    <p id="timestamp">
+
+                    </p>
+
+                </div>
+
+                <div id="status-badge" class="status-badge">
+
+                    --
+
+                </div>
+
+            </div>
+
+            <!-- Dashboard -->
+
+            <div class="dashboard-grid">
+
+                <!-- Response -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">
+
+                            ⚡
+
+                        </div>
+
+                        <span>
+
+                            Response Time
+
+                        </span>
+
+                    </div>
+
+                    <h3 id="response-time" class="metric">
+
+                        --
+
+                    </h3>
+
+                    <small>
+
+                        Server Performance
+
+                    </small>
+
+                </div>
+
+                <!-- H1 -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">
+
+                            🔠
+
+                        </div>
+
+                        <span>
+
+                            H1 Tags
+
+                        </span>
+
+                    </div>
+
+                    <h3 id="h1" class="metric">
+
+                        --
+
+                    </h3>
+
+                    <small>
+
+                        Heading Structure
+
+                    </small>
+
+                </div>
+
+                <!-- Images -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">
+
+                            🖼️
+
+                        </div>
+
+                        <span>
+
+                            Images
+
+                        </span>
+
+                    </div>
+
+                    <h3 id="images" class="metric">
+
+                        --
+
+                    </h3>
+
+                    <small>
+
+                        Media Assets
+
+                    </small>
+
+                </div>
+                <!-- Word Count -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">
+
+                            📄
+
+                        </div>
+
+                        <span>
+
+                            Word Count
+
+                        </span>
+
+                    </div>
+
+                    <h3 id="words" class="metric">
+
+                        --
+
+                    </h3>
+
+                    <small>
+
+                        Page Content
+
+                    </small>
+
+                </div>
+
+            </div>
+
+            <!-- ========================= -->
+            <!-- Detailed Report -->
+            <!-- ========================= -->
+
+            <div class="details-grid">
+
+                <!-- Page Title -->
+
+                <div class="detail-card">
+
+                    <div class="detail-header">
+
+                        <div class="detail-icon">
+
+                            🏷️
+
+                        </div>
+
+                        <h3>
+
+                            Page Title
+
+                        </h3>
+
+                    </div>
+
+                    <p id="title" class="detail-content">
+
+                        --
+
+                    </p>
+
+                </div>
+
+                <!-- Meta Description -->
+
+                <div class="detail-card">
+
+                    <div class="detail-header">
+
+                        <div class="detail-icon">
+
+                            📝
+
+                        </div>
+
+                        <h3>
+
+                            Meta Description
+
+                        </h3>
+
+                    </div>
+
+                    <p id="meta" class="detail-content">
+
+                        --
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ========================= -->
+    <!-- Footer -->
+    <!-- ========================= -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-logo">
+
+                🚀 SEO Audit Tool
+
+            </div>
+
+            <p>
+
+                Built with
+                <strong>Python</strong>,
+                <strong>Flask</strong>,
+                <strong>BeautifulSoup</strong>,
+                <strong>Requests</strong>
+                and
+                <strong>Vanilla JavaScript</strong>.
+
+            </p>
+
+            <div class="footer-bottom">
+
+                <span>
+
+                    Professional Website Analyzer
+
+                </span>
+
+                <span class="dot">
+
+                    •
+
+                </span>
+
+                <span>
+
+                    Internship Project 2026
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

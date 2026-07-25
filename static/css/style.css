@@ -1,0 +1,2283 @@
+/* ===========================================================
+   SEO Audit Tool
+   Design System v2.0
+   Phase 2A
+=========================================================== */
+
+/* ===========================
+   RESET
+=========================== */
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* ===========================
+   ROOT VARIABLES
+=========================== */
+
+:root{
+
+    /* Background */
+
+    --bg-primary:#050816;
+    --bg-secondary:#0d1328;
+    --bg-card:rgba(255,255,255,.05);
+    --bg-card-hover:rgba(255,255,255,.08);
+
+    /* Accent */
+
+    --primary:#5b8cff;
+    --primary-light:#7ea7ff;
+
+    --secondary:#00d4b8;
+
+    --purple:#8b5cf6;
+
+    /* Text */
+
+    --text-primary:#ffffff;
+    --text-secondary:#c5d1e8;
+    --text-muted:#8f9bb3;
+
+    /* Status */
+
+    --success:#22c55e;
+    --warning:#f59e0b;
+    --danger:#ef4444;
+
+    /* Borders */
+
+    --border:rgba(255,255,255,.10);
+
+    /* Radius */
+
+    --radius-sm:12px;
+    --radius-md:18px;
+    --radius-lg:26px;
+    --radius-xl:34px;
+
+    /* Shadows */
+
+    --shadow-sm:
+        0 8px 24px rgba(0,0,0,.18);
+
+    --shadow-md:
+        0 15px 40px rgba(0,0,0,.24);
+
+    --shadow-lg:
+        0 30px 80px rgba(0,0,0,.35);
+
+    /* Blur */
+
+    --blur:18px;
+
+    /* Transition */
+
+    --transition:.30s ease;
+
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body{
+
+    font-family:"Inter",sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(91,140,255,.18),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at top right,
+            rgba(139,92,246,.14),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at bottom right,
+            rgba(0,212,184,.14),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            var(--bg-primary),
+            var(--bg-secondary)
+        );
+
+    color:var(--text-primary);
+
+    line-height:1.65;
+
+    position:relative;
+
+}
+
+/* ===========================
+   CUSTOM SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+
+    width:11px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#08101d;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#3559d8;
+
+    border-radius:100px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#5378f0;
+
+}
+
+/* Firefox */
+
+*{
+
+    scrollbar-width:thin;
+
+    scrollbar-color:#3559d8 #08101d;
+
+}
+
+/* ===========================
+   BACKGROUND GRADIENTS
+=========================== */
+
+.gradient{
+
+    position:fixed;
+
+    border-radius:50%;
+
+    filter:blur(130px);
+
+    opacity:.25;
+
+    pointer-events:none;
+
+    z-index:-1;
+
+}
+
+.gradient-1{
+
+    width:420px;
+    height:420px;
+
+    background:#3559ff;
+
+    left:-120px;
+    top:-120px;
+
+}
+
+.gradient-2{
+
+    width:360px;
+    height:360px;
+
+    background:#00d4b8;
+
+    right:-90px;
+    top:180px;
+
+}
+
+.gradient-3{
+
+    width:320px;
+    height:320px;
+
+    background:#8b5cf6;
+
+    bottom:-100px;
+    left:40%;
+
+}
+
+/* ===========================
+   MAIN CONTAINER
+=========================== */
+
+.container{
+
+    width:min(1180px,92%);
+
+    margin:auto;
+
+    padding:
+
+        80px
+
+        0
+
+        60px;
+
+}
+
+/* ===========================
+   GLOBAL TYPOGRAPHY
+=========================== */
+
+h1{
+
+    font-size:
+
+        clamp(
+
+            2.9rem,
+
+            5vw,
+
+            4.6rem
+
+        );
+
+    font-weight:800;
+
+    line-height:1.08;
+
+    letter-spacing:-2px;
+
+}
+
+h2{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+h3{
+
+    font-size:1.15rem;
+
+    font-weight:600;
+
+}
+
+p{
+
+    color:var(--text-secondary);
+
+}
+
+small{
+
+    color:var(--text-muted);
+
+}
+
+/* ===========================
+   LINKS
+=========================== */
+
+a{
+
+    color:inherit;
+
+    text-decoration:none;
+
+}
+
+/* ===========================
+   SELECTION
+=========================== */
+
+::selection{
+
+    background:rgba(91,140,255,.45);
+
+    color:white;
+
+}
+
+/* ===========================
+   GLOBAL ANIMATIONS
+=========================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateY(28px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0);
+
+    }
+
+}
+
+@keyframes float{
+
+    0%{
+
+        transform:
+
+            translateY(0);
+
+    }
+
+    50%{
+
+        transform:
+
+            translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:
+
+            translateY(0);
+
+    }
+
+}
+
+@keyframes glow{
+
+    0%{
+
+        opacity:.25;
+
+    }
+
+    50%{
+
+        opacity:.45;
+
+    }
+
+    100%{
+
+        opacity:.25;
+
+    }
+
+}
+
+.gradient{
+
+    animation:
+
+        glow
+
+        8s
+
+        ease-in-out
+
+        infinite;
+
+}
+
+.hero,
+.search-card,
+.results{
+
+    animation:
+
+        fadeUp
+
+        .9s
+
+        ease;
+
+}
+
+/* ===========================================================
+   HERO SECTION
+   Phase 2B
+=========================================================== */
+
+.hero{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+}
+
+.hero-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    background:rgba(91,140,255,.12);
+
+    border:1px solid rgba(91,140,255,.25);
+
+    color:#9fc2ff;
+
+    font-size:.95rem;
+
+    font-weight:600;
+
+    margin-bottom:28px;
+
+    backdrop-filter:blur(var(--blur));
+
+    box-shadow:var(--shadow-sm);
+
+    transition:var(--transition);
+
+}
+
+.hero-badge:hover{
+
+    transform:translateY(-2px);
+
+    background:rgba(91,140,255,.18);
+
+}
+
+.hero h1{
+
+    max-width:900px;
+
+    margin-bottom:26px;
+
+}
+
+.hero h1 span{
+
+    background:linear-gradient(
+        90deg,
+        #5b8cff,
+        #00d4b8,
+        #8b5cf6
+    );
+
+    background-clip:text;
+    -webkit-background-clip:text;
+
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+
+}
+
+.hero-description{
+
+    max-width:760px;
+
+    font-size:1.15rem;
+
+    line-height:1.9;
+
+    margin-bottom:42px;
+
+}
+
+/* ===========================================================
+   FEATURE CHIPS
+=========================================================== */
+
+.feature-list{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:16px;
+
+}
+
+.feature{
+
+    padding:14px 22px;
+
+    border-radius:999px;
+
+    background:var(--bg-card);
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(var(--blur));
+
+    color:var(--text-secondary);
+
+    font-weight:500;
+
+    transition:var(--transition);
+
+    cursor:default;
+
+}
+
+.feature:hover{
+
+    transform:translateY(-4px);
+
+    background:var(--bg-card-hover);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+/* ===========================================================
+   SEARCH CARD
+=========================================================== */
+
+.search-card{
+
+    background:var(--bg-card);
+
+    border:1px solid var(--border);
+
+    border-radius:32px;
+
+    backdrop-filter:blur(var(--blur));
+
+    padding:42px;
+
+    box-shadow:var(--shadow-lg);
+
+    margin-bottom:60px;
+
+}
+
+.search-card h2{
+
+    margin-bottom:10px;
+
+}
+
+.search-card p{
+
+    margin-bottom:32px;
+
+}
+
+/* ===========================================================
+   SEARCH BAR
+=========================================================== */
+
+.search-container{
+
+    display:flex;
+
+    gap:18px;
+
+}
+
+.search-container input{
+
+    flex:1;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid transparent;
+
+    color:white;
+
+    padding:18px 22px;
+
+    border-radius:18px;
+
+    font-size:1rem;
+
+    outline:none;
+
+    transition:var(--transition);
+
+}
+
+.search-container input::placeholder{
+
+    color:#8f9bb3;
+
+}
+
+.search-container input:focus{
+
+    border-color:rgba(91,140,255,.55);
+
+    background:rgba(255,255,255,.10);
+
+    box-shadow:
+        0 0 0 5px rgba(91,140,255,.15);
+
+}
+
+/* ===========================================================
+   BUTTON
+=========================================================== */
+
+#audit-btn{
+
+    min-width:210px;
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:18px;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #5b8cff,
+        #4978ff
+    );
+
+    transition:all .3s ease;
+
+    box-shadow:
+
+        0 18px 40px
+
+        rgba(91,140,255,.30);
+
+}
+
+#audit-btn:hover{
+
+    transform:
+
+        translateY(-3px)
+
+        scale(1.02);
+
+    box-shadow:
+
+        0 25px 55px
+
+        rgba(91,140,255,.42);
+
+}
+
+#audit-btn:active{
+
+    transform:scale(.98);
+
+}
+
+#audit-btn:disabled{
+
+    cursor:not-allowed;
+
+    opacity:.75;
+
+    transform:none;
+
+}
+
+/* ===========================================================
+   LOADING
+=========================================================== */
+
+.loading{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin-top:30px;
+
+    padding:24px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid var(--border);
+
+}
+
+.loading h4{
+
+    margin-bottom:5px;
+
+}
+
+.spinner{
+
+    width:28px;
+
+    height:28px;
+
+    border-radius:50%;
+
+    border:3px solid rgba(255,255,255,.15);
+
+    border-top-color:#5b8cff;
+
+    animation:spin .8s linear infinite;
+
+}
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/* ===========================================================
+   HIDDEN
+=========================================================== */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+/* ===========================================================
+   RESULTS DASHBOARD
+   Phase 2C
+=========================================================== */
+
+.results{
+
+    margin-top:70px;
+
+}
+
+/* ===========================================================
+   RESULTS HEADER
+=========================================================== */
+
+.results-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:38px;
+
+}
+
+.results-header h2{
+
+    margin-bottom:8px;
+
+}
+
+#timestamp{
+
+    color:var(--text-muted);
+
+    font-size:.95rem;
+
+}
+
+/* ===========================================================
+   STATUS BADGE
+=========================================================== */
+
+.status-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:150px;
+
+    padding:14px 24px;
+
+    border-radius:999px;
+
+    font-weight:700;
+
+    font-size:.95rem;
+
+    backdrop-filter:blur(var(--blur));
+
+    border:1px solid transparent;
+
+    transition:all .3s ease;
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+.status-success{
+
+    background:rgba(34,197,94,.14);
+
+    color:#6ff0a0;
+
+    border-color:rgba(34,197,94,.30);
+
+}
+
+.status-warning{
+
+    background:rgba(245,158,11,.15);
+
+    color:#ffd278;
+
+    border-color:rgba(245,158,11,.30);
+
+}
+
+.status-error{
+
+    background:rgba(239,68,68,.14);
+
+    color:#ff9f9f;
+
+    border-color:rgba(239,68,68,.30);
+
+}
+
+/* ===========================================================
+   DASHBOARD GRID
+=========================================================== */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(auto-fit,minmax(240px,1fr));
+
+    gap:24px;
+
+    margin-bottom:36px;
+
+}
+
+/* ===========================================================
+   METRIC CARDS
+=========================================================== */
+
+.dashboard-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:var(--bg-card);
+
+    border:1px solid var(--border);
+
+    border-radius:24px;
+
+    backdrop-filter:blur(var(--blur));
+
+    padding:28px;
+
+    transition:all .35s ease;
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+.dashboard-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            rgba(255,255,255,.08),
+
+            transparent 45%
+
+        );
+
+    opacity:0;
+
+    transition:.35s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:
+
+        translateY(-8px)
+
+        scale(1.015);
+
+    background:var(--bg-card-hover);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.dashboard-card:hover::before{
+
+    opacity:1;
+
+}
+
+/* ===========================================================
+   CARD HEADER
+=========================================================== */
+
+.card-top{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    margin-bottom:28px;
+
+}
+
+.card-icon{
+
+    width:54px;
+
+    height:54px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:18px;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            rgba(91,140,255,.22),
+
+            rgba(139,92,246,.20)
+
+        );
+
+    font-size:1.35rem;
+
+    transition:.3s;
+
+}
+
+.dashboard-card:hover .card-icon{
+
+    transform:
+
+        rotate(-8deg)
+
+        scale(1.08);
+
+}
+
+.card-top span{
+
+    color:var(--text-secondary);
+
+    font-weight:600;
+
+    font-size:.98rem;
+
+}
+
+/* ===========================================================
+   METRIC VALUE
+=========================================================== */
+
+.metric{
+
+    font-size:2.6rem;
+
+    font-weight:800;
+
+    line-height:1;
+
+    letter-spacing:-1px;
+
+    margin-bottom:14px;
+
+    color:var(--text-primary);
+
+    transition:.3s;
+
+}
+
+.dashboard-card small{
+
+    display:block;
+
+    color:var(--text-muted);
+
+    font-size:.92rem;
+
+}
+
+/* ===========================================================
+   RESPONSE COLORS
+=========================================================== */
+
+.metric.good{
+
+    color:var(--success);
+
+}
+
+.metric.medium{
+
+    color:var(--warning);
+
+}
+
+.metric.bad{
+
+    color:var(--danger);
+
+}
+
+/* ===========================================================
+   STAGGER ANIMATION
+=========================================================== */
+
+.dashboard-card{
+
+    animation:fadeUp .7s ease both;
+
+}
+
+.dashboard-card:nth-child(1){
+
+    animation-delay:.05s;
+
+}
+
+.dashboard-card:nth-child(2){
+
+    animation-delay:.12s;
+
+}
+
+.dashboard-card:nth-child(3){
+
+    animation-delay:.19s;
+
+}
+
+.dashboard-card:nth-child(4){
+
+    animation-delay:.26s;
+
+}
+
+/* ===========================================================
+   DETAILS GRID
+   Phase 2D
+=========================================================== */
+
+.details-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+
+    gap:28px;
+
+    margin-top:16px;
+
+}
+
+/* ===========================================================
+   DETAIL CARD
+=========================================================== */
+
+.detail-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:var(--bg-card);
+
+    border:1px solid var(--border);
+
+    border-radius:26px;
+
+    backdrop-filter:blur(var(--blur));
+
+    padding:32px;
+
+    transition:all .35s ease;
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+.detail-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            rgba(91,140,255,.08),
+
+            transparent 45%
+
+        );
+
+    opacity:0;
+
+    transition:.35s;
+
+}
+
+.detail-card:hover{
+
+    transform:translateY(-6px);
+
+    background:var(--bg-card-hover);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.detail-card:hover::before{
+
+    opacity:1;
+
+}
+
+/* ===========================================================
+   DETAIL HEADER
+=========================================================== */
+
+.detail-card h3{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:22px;
+
+    font-size:1.2rem;
+
+}
+
+.detail-card h3::before{
+
+    content:"";
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    box-shadow:
+
+        0 0 12px rgba(91,140,255,.8);
+
+}
+
+/* ===========================================================
+   DETAIL CONTENT
+=========================================================== */
+
+.detail-content{
+
+    color:var(--text-secondary);
+
+    line-height:1.85;
+
+    font-size:1rem;
+
+    word-break:break-word;
+
+    white-space:pre-wrap;
+
+}
+
+.detail-content:empty::before{
+
+    content:"No information available.";
+
+    color:var(--text-muted);
+
+    font-style:italic;
+
+}
+
+/* ===========================================================
+   TITLE & META VALUES
+=========================================================== */
+
+#title,
+#meta{
+
+    color:var(--text-primary);
+
+    font-weight:500;
+
+    line-height:1.8;
+
+    font-size:1rem;
+
+}
+
+/* ===========================================================
+   ERROR BANNER
+=========================================================== */
+
+.error-banner{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:18px;
+
+    margin-top:34px;
+
+    padding:24px 28px;
+
+    border-radius:20px;
+
+    background:
+
+        rgba(239,68,68,.10);
+
+    border:
+
+        1px solid rgba(239,68,68,.25);
+
+    color:#ffd4d4;
+
+    animation:fadeUp .45s ease;
+
+}
+
+.error-banner::before{
+
+    content:"⚠";
+
+    font-size:1.35rem;
+
+    flex-shrink:0;
+
+    margin-top:2px;
+
+}
+
+#error-message{
+
+    color:#ffd6d6;
+
+    line-height:1.7;
+
+}
+
+/* ===========================================================
+   EMPTY STATE
+=========================================================== */
+
+.empty-state{
+
+    text-align:center;
+
+    padding:70px 30px;
+
+    border-radius:28px;
+
+    border:2px dashed rgba(255,255,255,.12);
+
+    background:
+
+        rgba(255,255,255,.03);
+
+}
+
+.empty-state h3{
+
+    margin-bottom:16px;
+
+}
+
+.empty-state p{
+
+    max-width:500px;
+
+    margin:auto;
+
+}
+
+/* ===========================================================
+   LOADING MESSAGE
+=========================================================== */
+
+.loading p{
+
+    margin:0;
+
+    color:var(--text-secondary);
+
+}
+
+.loading strong{
+
+    color:var(--text-primary);
+
+    font-weight:600;
+
+}
+
+/* ===========================================================
+   CODE / LONG URL SUPPORT
+=========================================================== */
+
+code{
+
+    display:inline-block;
+
+    padding:4px 8px;
+
+    border-radius:8px;
+
+    background:rgba(255,255,255,.06);
+
+    color:#9fc2ff;
+
+    font-size:.92rem;
+
+    font-family:
+
+        Consolas,
+
+        Monaco,
+
+        monospace;
+
+}
+
+.long-text{
+
+    overflow-wrap:anywhere;
+
+}
+
+/* ===========================================================
+   DIVIDER
+=========================================================== */
+
+.section-divider{
+
+    width:100%;
+
+    height:1px;
+
+    margin:50px 0;
+
+    background:
+
+        linear-gradient(
+
+            to right,
+
+            transparent,
+
+            rgba(255,255,255,.12),
+
+            transparent
+
+        );
+
+}
+
+/* ===========================================================
+   FOCUS ACCESSIBILITY
+=========================================================== */
+
+button:focus-visible,
+input:focus-visible{
+
+    outline:2px solid rgba(91,140,255,.75);
+
+    outline-offset:3px;
+
+}
+
+/* ===========================================================
+   CONTENT FADE
+=========================================================== */
+
+.fade-in{
+
+    animation:fadeUp .55s ease;
+
+}
+
+/* ===========================================================
+   FOOTER
+   Phase 2E
+=========================================================== */
+
+.footer{
+
+    margin-top:90px;
+
+    padding:45px 0 20px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    text-align:center;
+
+}
+
+.footer p{
+
+    color:var(--text-muted);
+
+    font-size:.95rem;
+
+    line-height:1.8;
+
+}
+
+.footer strong{
+
+    color:var(--text-primary);
+
+    font-weight:600;
+
+}
+
+.footer a{
+
+    color:var(--primary-light);
+
+    transition:color .25s ease;
+
+}
+
+.footer a:hover{
+
+    color:white;
+
+}
+
+/* ===========================================================
+   RESPONSIVE
+   LARGE TABLETS
+=========================================================== */
+
+@media (max-width:1200px){
+
+    .container{
+
+        width:94%;
+
+    }
+
+    .hero h1{
+
+        font-size:clamp(2.7rem,5vw,4rem);
+
+    }
+
+}
+
+/* ===========================================================
+   TABLETS
+=========================================================== */
+
+@media (max-width:992px){
+
+    .container{
+
+        padding:60px 0 50px;
+
+    }
+
+    .hero{
+
+        margin-bottom:55px;
+
+    }
+
+    .hero-description{
+
+        font-size:1.05rem;
+
+        max-width:680px;
+
+    }
+
+    .search-card{
+
+        padding:34px;
+
+    }
+
+    .dashboard-grid{
+
+        grid-template-columns:
+
+            repeat(2,1fr);
+
+    }
+
+    .details-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/* ===========================================================
+   MOBILE
+=========================================================== */
+
+@media (max-width:768px){
+
+    .container{
+
+        width:92%;
+
+    }
+
+    .hero{
+
+        text-align:left;
+
+        align-items:flex-start;
+
+    }
+
+    .hero h1{
+
+        font-size:2.35rem;
+
+        letter-spacing:-1px;
+
+    }
+
+    .hero-description{
+
+        font-size:1rem;
+
+        line-height:1.8;
+
+    }
+
+    .feature-list{
+
+        justify-content:flex-start;
+
+    }
+
+    .search-container{
+
+        flex-direction:column;
+
+    }
+
+    #audit-btn{
+
+        width:100%;
+
+        min-width:unset;
+
+        padding:18px;
+
+    }
+
+    .search-container input{
+
+        width:100%;
+
+    }
+
+    .results-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .dashboard-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .dashboard-card{
+
+        padding:24px;
+
+    }
+
+    .detail-card{
+
+        padding:26px;
+
+    }
+
+    .metric{
+
+        font-size:2.2rem;
+
+    }
+
+}
+
+/* ===========================================================
+   SMALL PHONES
+=========================================================== */
+
+@media (max-width:576px){
+
+    .container{
+
+        width:94%;
+
+    }
+
+    .hero-badge{
+
+        font-size:.82rem;
+
+        padding:8px 14px;
+
+    }
+
+    .hero h1{
+
+        font-size:2rem;
+
+    }
+
+    .hero-description{
+
+        font-size:.95rem;
+
+    }
+
+    .search-card{
+
+        padding:24px;
+
+        border-radius:22px;
+
+    }
+
+    .dashboard-card{
+
+        border-radius:20px;
+
+        padding:22px;
+
+    }
+
+    .detail-card{
+
+        border-radius:20px;
+
+        padding:22px;
+
+    }
+
+    .metric{
+
+        font-size:2rem;
+
+    }
+
+    .card-icon{
+
+        width:46px;
+
+        height:46px;
+
+        border-radius:14px;
+
+        font-size:1.1rem;
+
+    }
+
+    .status-badge{
+
+        width:100%;
+
+        justify-content:center;
+
+    }
+
+    .loading{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .error-banner{
+
+        padding:20px;
+
+    }
+
+}
+
+/* ===========================================================
+   LANDSCAPE PHONES
+=========================================================== */
+
+@media (max-height:650px){
+
+    .container{
+
+        padding-top:40px;
+
+    }
+
+    .hero{
+
+        margin-bottom:40px;
+
+    }
+
+}
+
+/* ===========================================================
+   TOUCH DEVICES
+=========================================================== */
+
+@media (hover:none){
+
+    .dashboard-card:hover,
+    .detail-card:hover,
+    .feature:hover,
+    #audit-btn:hover{
+
+        transform:none;
+
+    }
+
+}
+
+/* ===========================================================
+   FINAL POLISH
+   Phase 2F
+=========================================================== */
+
+/* ===========================
+   SMOOTH TRANSITIONS
+=========================== */
+
+button,
+input,
+.dashboard-card,
+.detail-card,
+.feature,
+.hero-badge,
+.status-badge,
+a{
+
+    transition:
+        background-color .25s ease,
+        border-color .25s ease,
+        color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease,
+        opacity .25s ease;
+
+}
+
+/* ===========================
+   GLASS SHINE EFFECT
+=========================== */
+
+.dashboard-card::after,
+.detail-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-130%;
+
+    width:70%;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            rgba(255,255,255,.08),
+
+            transparent
+
+        );
+
+    transform:skewX(-25deg);
+
+    pointer-events:none;
+
+}
+
+.dashboard-card:hover::after,
+.detail-card:hover::after{
+
+    animation:glassSweep .9s ease;
+
+}
+
+@keyframes glassSweep{
+
+    from{
+
+        left:-130%;
+
+    }
+
+    to{
+
+        left:170%;
+
+    }
+
+}
+
+/* ===========================
+   BUTTON GLOW
+=========================== */
+
+#audit-btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+#audit-btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            rgba(255,255,255,.18),
+
+            transparent 70%
+
+        );
+
+    opacity:0;
+
+    transition:.3s;
+
+}
+
+#audit-btn:hover::before{
+
+    opacity:1;
+
+}
+
+#audit-btn:hover{
+
+    filter:brightness(1.05);
+
+}
+
+/* ===========================
+   INPUT POLISH
+=========================== */
+
+.search-container input:hover{
+
+    border-color:
+
+        rgba(255,255,255,.16);
+
+}
+
+.search-container input:focus{
+
+    transform:translateY(-1px);
+
+}
+
+/* ===========================
+   CARD VALUE ANIMATION
+=========================== */
+
+.metric{
+
+    transition:
+
+        color .3s ease,
+
+        transform .3s ease;
+
+}
+
+.dashboard-card:hover .metric{
+
+    transform:scale(1.04);
+
+}
+
+/* ===========================
+   FEATURE CHIP EFFECT
+=========================== */
+
+.feature{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.feature::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            120deg,
+
+            transparent,
+
+            rgba(255,255,255,.06),
+
+            transparent
+
+        );
+
+    opacity:0;
+
+    transition:.3s;
+
+}
+
+.feature:hover::after{
+
+    opacity:1;
+
+}
+
+/* ===========================
+   HERO TITLE
+=========================== */
+
+.hero h1{
+
+    text-wrap:balance;
+
+}
+
+/* ===========================
+   LOADING SPINNER
+=========================== */
+
+.spinner{
+
+    will-change:transform;
+
+}
+
+/* ===========================
+   TEXT RENDERING
+=========================== */
+
+body{
+
+    -webkit-font-smoothing:antialiased;
+
+    -moz-osx-font-smoothing:grayscale;
+
+    text-rendering:optimizeLegibility;
+
+}
+
+/* ===========================
+   IMAGE SAFETY
+=========================== */
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+    height:auto;
+
+}
+
+/* ===========================
+   DISABLED BUTTON
+=========================== */
+
+#audit-btn:disabled{
+
+    filter:grayscale(.2);
+
+    box-shadow:none;
+
+}
+
+/* ===========================
+   FADE UTILITIES
+=========================== */
+
+.fade{
+
+    animation:fadeUp .45s ease both;
+
+}
+
+.fade-delay-1{
+
+    animation-delay:.1s;
+
+}
+
+.fade-delay-2{
+
+    animation-delay:.2s;
+
+}
+
+.fade-delay-3{
+
+    animation-delay:.3s;
+
+}
+
+/* ===========================
+   SCREEN READER
+=========================== */
+
+.sr-only{
+
+    position:absolute;
+
+    width:1px;
+
+    height:1px;
+
+    padding:0;
+
+    margin:-1px;
+
+    overflow:hidden;
+
+    clip:rect(0,0,0,0);
+
+    white-space:nowrap;
+
+    border:0;
+
+}
+
+/* ===========================
+   REDUCED MOTION
+=========================== */
+
+@media (prefers-reduced-motion:reduce){
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}
+
+/* ===========================
+   PRINT MODE
+=========================== */
+
+@media print{
+
+    body{
+
+        background:white;
+
+        color:black;
+
+    }
+
+    .hero-badge,
+    .feature-list,
+    .search-card,
+    .footer{
+
+        display:none;
+
+    }
+
+    .dashboard-card,
+    .detail-card{
+
+        background:white;
+
+        border:1px solid #ddd;
+
+        box-shadow:none;
+
+        break-inside:avoid;
+
+    }
+
+}
+
+/* ===========================
+   FINAL POLISH
+=========================== */
+
+::placeholder{
+
+    opacity:.9;
+
+}
+
+::selection{
+
+    background:rgba(91,140,255,.35);
+
+}
+
+html{
+
+    scroll-padding-top:24px;
+
+}
+
+body.loaded .hero,
+body.loaded .search-card,
+body.loaded .results{
+
+    animation:fadeUp .8s ease;
+
+}
